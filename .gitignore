@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+.scannerwork/
+dependency-check-report.*
+zap-report.html

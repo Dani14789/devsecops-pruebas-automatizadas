@@ -1,0 +1,28 @@
+pipeline {
+    agent any
+
+    environment {
+        IMAGE = 'hello-app'
+    }
+
+    stages {
+        stage('Build') {
+            steps {
+                sh 'docker build -t $IMAGE:$BUILD_NUMBER -t $IMAGE:latest .'
+            }
+        }
+        stage('Test') {
+            steps {
+                sh 'docker run --rm $IMAGE:latest python -m unittest -v test_app'
+            }
+        }
+        stage('Deploy') {
+            steps {
+                sh '''
+                    docker rm -f hello-app || true
+                    docker run -d --name hello-app --network devsecops-net -p 5050:5000 $IMAGE:latest
+                '''
+            }
+        }
+    }
+}
