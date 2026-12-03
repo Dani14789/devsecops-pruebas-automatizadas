@@ -46,7 +46,7 @@ pipeline {
                             docker run -d --name zap-target --network $NETWORK $IMAGE:latest
                             sleep 10
                             docker run --name zap --network $NETWORK ghcr.io/zaproxy/zaproxy:stable \
-                                zap-full-scan.py -t http://zap-target:5000/ -m 1 -r zap-report.html || true
+                                sh -c "mkdir -p /zap/wrk && zap-full-scan.py -t http://zap-target:5000/ -m 1 -r zap-report.html" || true
                             docker cp zap:/zap/wrk/zap-report.html ./zap-report.html || true
                             docker rm -f zap zap-target || true
                         '''
