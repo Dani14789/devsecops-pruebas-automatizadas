@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<hints xmlns="https://jeremylong.github.io/DependencyCheck/dependency-hint.1.4.xsd"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="https://jeremylong.github.io/DependencyCheck/dependency-hint.1.4.xsd
+                           https://dependency-check.github.io/DependencyCheck/dependency-hint.1.4.xsd">
+    <hint>
+        <given>
+            <evidence type="product" source="requirements.txt" name="product" value="Flask" confidence="HIGHEST"/>
+        </given>
+        <add>
+            <evidence type="vendor" source="hint analyzer" name="vendor" value="palletsprojects" confidence="HIGHEST"/>
+        </add>
+    </hint>
+    <hint>
+        <given>
+            <evidence type="product" source="requirements.txt" name="product" value="Werkzeug" confidence="HIGHEST"/>
+        </given>
+        <add>
+            <evidence type="vendor" source="hint analyzer" name="vendor" value="palletsprojects" confidence="HIGHEST"/>
+        </add>
+    </hint>
+    <hint>
+        <given>
+            <evidence type="product" source="requirements.txt" name="product" value="Jinja2" confidence="HIGHEST"/>
+        </given>
+        <add>
+            <evidence type="vendor" source="hint analyzer" name="vendor" value="palletsprojects" confidence="HIGHEST"/>
+            <evidence type="product" source="hint analyzer" name="product" value="jinja" confidence="HIGHEST"/>
+        </add>
+    </hint>
+</hints>

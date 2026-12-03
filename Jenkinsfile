@@ -33,7 +33,7 @@ pipeline {
                 stage('Dependency-Check') {
                     steps {
                         withCredentials([string(credentialsId: 'nvd-api-key', variable: 'NVD_KEY')]) {
-                            dependencyCheck additionalArguments: "--scan requirements.txt --format HTML --format XML --enableExperimental --nvdApiKey ${NVD_KEY}",
+                            dependencyCheck additionalArguments: "--scan requirements.txt --hints odc-hints.xml --format HTML --format XML --enableExperimental --nvdApiKey ${NVD_KEY}",
                                             odcInstallation: 'dependency-check'
                         }
                         dependencyCheckPublisher pattern: 'dependency-check-report.xml'
