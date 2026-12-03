@@ -23,7 +23,7 @@ pipeline {
             steps {
                 script { scannerHome = tool 'SonarScanner' }
                 withSonarQubeEnv('sonarqube') {
-                    sh "${scannerHome}/bin/sonar-scanner"
+                    sh "SONAR_TOKEN=\"\$SONAR_AUTH_TOKEN\" ${scannerHome}/bin/sonar-scanner"
                 }
             }
         }
